@@ -17,3 +17,5 @@ Admin membership must be granted to a confirmed account by a trusted database ad
 ## Marketplace workflow preview
 
 Customers can maintain a private profile, view messages and vendor replies, and see limited in-app alerts. Vendors can edit listings, reply once per message, request a subdomain name, and offer UTC booking slots. Admins can record subdomain decisions and close new applications in a category. Approval does not provision DNS. Only one request can be accepted per slot; older free-form bookings do not have slot conflict protection. These workflows are not production-ready: browser end-to-end and concurrent-load tests, abuse controls, retention, and additional notification events are needed.
+
+Store owners can upload one public cover (JPEG, PNG or WebP, max 2 MB); the server converts it to WebP. Storage policies restrict writes to the owner. Full Storage API upload testing, quotas, moderation and abuse controls remain outstanding.

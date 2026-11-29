@@ -208,13 +208,11 @@ export default function StoreFront({ store, products, reviews, user, slots }) {
               <button onClick={() => setContactOpen(false)} style={{ background: "none", border: "none", cursor: "pointer", fontSize: 20 }}><Icon name="times" /></button>
             </div>
             {csent ? (
-              <p className="field-success">Message sent! The seller will get back to you.</p>
+              <p className="field-success">Message sent. You can check for a reply in your account.</p>
             ) : (
               <form onSubmit={sendContact}>
                 {cerr && <p className="field-error">{cerr} {!user && <Link href="/login">Log in</Link>}</p>}
-                <div className="field"><label>Name*</label><input className="input" required value={cform.name} onChange={(e) => setCform({ ...cform, name: e.target.value })} /></div>
-                <div className="field"><label>Email*</label><input className="input" type="email" required value={cform.email} onChange={(e) => setCform({ ...cform, email: e.target.value })} /></div>
-                <div className="field"><label>Phone</label><input className="input" value={cform.phone} onChange={(e) => setCform({ ...cform, phone: e.target.value })} /></div>
+                <p>Replies will appear in your account; no email notification is sent.</p>
                 <div className="field"><label>Message*</label><textarea className="textarea" required value={cform.message} onChange={(e) => setCform({ ...cform, message: e.target.value })} /></div>
                 <button className="btn-green block" type="submit">Send Message</button>
               </form>

@@ -13,7 +13,7 @@ Current status: **Supabase-backed preview; not ready for real business or custom
 - Real payment provider integration in USD: checkout, verified signed webhooks, idempotency, order state, refunds, reconciliation and a clear payout model. No payment is currently collected.
 - Plans, subscription billing, renewals, access expiration and administration; platform payment reporting and refund controls.
 - Complete quote and booking lifecycles, local-time scheduling, cancellation/rescheduling, concurrent load testing, email notifications and customer/vendor history. The preview has vendor-managed UTC availability slots and one accepted request per slot.
-- Storefront assets and uploads, rich product management and inventory, product categories, customer lists and complete communication history. The preview supports editable listings, private customer profiles, a single vendor reply per message and limited in-app alerts.
+- Product and gallery images, richer product management and inventory, product categories, customer lists and complete communication history. The preview supports one public cover upload per storefront, editable listings, private customer profiles, a single vendor reply per message and limited in-app alerts.
 - Full category-specific feature flags, wildcard DNS/hosting and store offline/expiry handling. The preview can close new category applications and record subdomain requests/decisions, but does not provision or route subdomains.
 - Full admin settings and communications, comprehensive audit log, and end-to-end security and role tests. Review moderation is available in preview.
 
@@ -36,3 +36,5 @@ Admin announcement controls, a paginated audit view for the actions currently re
 ## Marketplace workflow preview update
 
 Private customer profiles, vendor listing editing, one vendor reply per customer message, limited in-app notifications, category application controls, subdomain request decisions and UTC booking slots are implemented. Slots cannot overlap; at most one request per slot can be accepted. Existing free-form bookings remain visible but do not gain conflict protection. These are preview features: database permission and sequential conflict tests passed, but browser end-to-end, concurrency/load, rate-limiting, retention and production security tests remain. Subdomain approval is not DNS provisioning; no subscription or payment is activated.
+
+Store cover uploads are limited to one public image per store. The server converts accepted JPEG/PNG/WebP uploads to WebP; storage policies restrict writes to the owning store. The Storage API and full upload workflow have not yet been tested end to end, and rate limiting, quotas, moderation and cleanup are still required.
