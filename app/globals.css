@@ -158,8 +158,9 @@ a:hover { color: var(--yellow); }
 .cat-card .count { font-size: 14px; font-weight: 500; color: var(--muted); }
 .cat-card:hover .count { color: #fff; }
 
-.loc-tile { height: 290px; border-radius: var(--radius); position: relative; overflow: hidden; background-size: cover; background-position: center; transition: transform .4s; }
+.loc-tile { background-color: #181b31; height: 290px; border-radius: var(--radius); position: relative; overflow: hidden; background-size: cover; background-position: center; transition: transform .4s; }
 .loc-tile:hover { transform: scale(1.03); }
+.loc-tile:focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
 .loc-tile .label { position: absolute; left: 0; right: 0; bottom: 0; padding: 10px 0; text-align: center; color: #fff; background: linear-gradient(to top, rgba(0,0,0,.55), transparent); }
 .loc-tile .label .nm { font-size: 20px; line-height: 26px; font-weight: 700; }
 .loc-tile .label .ct { font-size: 16px; }

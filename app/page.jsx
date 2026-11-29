@@ -9,11 +9,11 @@ import { CATEGORIES, LOCATIONS, PLANS, TYPES } from "@/lib/constants";
 import { publicMarketplace, publicMarketplaceCounts } from "@/lib/marketplace";
 
 const LOC_TILES = [
-  { slug: "arizona", name: "Arizona", grad: "linear-gradient(135deg,#009d00,#181b31)" },
-  { slug: "california", name: "California", grad: "linear-gradient(135deg,#008500,#181b31)" },
-  { slug: "new-york", name: "New York", grad: "linear-gradient(135deg,#181b31,#009d00)" },
-  { slug: "dc", name: "Washington DC", grad: "linear-gradient(135deg,#e0a400,#009d00)" },
-  { slug: "texas", name: "Texas", grad: "linear-gradient(135deg,#009d00,#eae100)" },
+  { slug: "arizona", name: "Arizona", image: "/images/locations/arizona.jpg" },
+  { slug: "california", name: "California", image: "/images/locations/california.jpg" },
+  { slug: "new-york", name: "New York", image: "/images/locations/new-york.jpg" },
+  { slug: "dc", name: "Washington DC", image: "/images/locations/washington-dc.jpg" },
+  { slug: "texas", name: "Texas", image: "/images/locations/texas.jpg" },
 ];
 
 export default async function HomePage() {
@@ -86,14 +86,14 @@ export default async function HomePage() {
           <h2 style={{ fontSize: 30, fontWeight: 700, marginBottom: 25 }}>Popular Locations</h2>
           <div className="home-location-row home-location-first">
             {LOC_TILES.slice(0, 3).map((l) => (
-              <Link key={l.slug} href={`/businesses?location=${l.slug}`} className="loc-tile" style={{ background: l.grad }}>
+              <Link key={l.slug} href={`/businesses?location=${l.slug}`} className="loc-tile" style={{ backgroundImage: `linear-gradient(to top, rgba(0,0,0,.72), rgba(0,0,0,.05) 65%), url("${l.image}")` }}>
                 <div className="label"><div className="nm">{l.name}</div><div className="ct">{approved.filter(s => s.location === l.slug).length} Businesses</div></div>
               </Link>
             ))}
           </div>
           <div className="home-location-row home-location-second">
             {LOC_TILES.slice(3).map((l) => (
-              <Link key={l.slug} href={`/businesses?location=${l.slug}`} className="loc-tile" style={{ background: l.grad }}>
+              <Link key={l.slug} href={`/businesses?location=${l.slug}`} className="loc-tile" style={{ backgroundImage: `linear-gradient(to top, rgba(0,0,0,.72), rgba(0,0,0,.05) 65%), url("${l.image}")` }}>
                 <div className="label"><div className="nm">{l.name}</div><div className="ct">{approved.filter(s => s.location === l.slug).length} Businesses</div></div>
               </Link>
             ))}
