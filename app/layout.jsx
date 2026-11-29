@@ -4,6 +4,8 @@ import Footer from "@/components/Footer";
 import Floating from "@/components/Floating";
 import CartProvider from "@/components/cart/CartProvider";
 import { getSessionUser } from "@/lib/auth";
+import { supabase } from "@/lib/supabase/server";
+import PageAnalytics from "@/components/PageAnalytics";
 
 
 export const dynamic = "force-dynamic";
@@ -29,7 +31,9 @@ export const metadata = {
 
 export default async function RootLayout({ children }) {
   const user = await getSessionUser();
-  const announcement = "";
+  const db = await supabase();
+  const { data: announcementRow } = await db.from("platform_announcement").select("message,enabled").eq("id", true).eq("enabled", true).maybeSingle();
+  const announcement = announcementRow?.message || "";
 
   return (
     <html lang="en">
@@ -40,6 +44,7 @@ export default async function RootLayout({ children }) {
             <span className="track">{announcement} &nbsp; • &nbsp; {announcement} &nbsp; • &nbsp; {announcement} &nbsp; • &nbsp;</span>
           </div>
         ) : null}
+        <PageAnalytics />
         <Header user={user ? { role: user.role } : null} unread={0} />
         <CartProvider>
           <main>{children}</main>

@@ -345,3 +345,15 @@ a:hover { color: var(--yellow); }
   .counter-section > .container-k { grid-template-columns: 1fr !important; }
 }
 @media (max-width: 480px) { .home-category-grid, .about-steps { grid-template-columns: 1fr; } }
+.admin-nav { display:flex; flex-wrap:wrap; gap:10px; margin:20px 0 30px; }
+.admin-nav a { background:#fff; border:1px solid var(--line); padding:8px 14px; border-radius:4px; }
+.admin-section { scroll-margin-top:110px; margin:35px 0; }
+.admin-views-total { font-size:36px; font-weight:700; color:var(--title); margin:24px 0; }
+.admin-views-total span { font-size:16px; font-weight:500; color:var(--text); }
+.admin-metrics { display:grid; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); gap:12px; margin-bottom:20px; }
+.admin-metrics div { background:var(--bg-soft); padding:14px; }
+.admin-metrics strong, .admin-metrics span { display:block; }
+.admin-metrics strong { color:var(--title); font-size:24px; }
+.admin-audit-entry { border-bottom:1px solid var(--line); padding:15px 0; overflow-wrap:anywhere; }
+.admin-audit-entry p { margin:0; font-size:14px; }
+.admin-audit-entry code { white-space:pre-wrap; font-size:12px; }
