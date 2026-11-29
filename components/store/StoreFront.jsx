@@ -15,7 +15,7 @@ function Stars({ value = 0 }) {
   );
 }
 
-export default function StoreFront({ store, products, reviews, user }) {
+export default function StoreFront({ store, products, reviews, user, slots }) {
   const cart = useCart();
   const [tab, setTab] = useState("products");
   const [contactOpen, setContactOpen] = useState(false);
@@ -120,7 +120,7 @@ export default function StoreFront({ store, products, reviews, user }) {
             </div>
           )}
 
-          {tab === "requests" && <div className="card-white dashboard-card"><h3>Request a quote or booking</h3><p>Tell the business what you need. Requests are subject to vendor confirmation; no payment is collected.</p><RequestForm store={store} user={user}/></div>}
+          {tab === "requests" && <div className="card-white dashboard-card"><h3>Request a quote or booking</h3><p>Tell the business what you need. Requests are subject to vendor confirmation; no payment is collected.</p><RequestForm store={store} user={user} slots={slots}/></div>}
 
           {tab === "reviews" && (
             <div>

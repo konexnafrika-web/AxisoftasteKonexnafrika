@@ -35,7 +35,7 @@ export default function Header({ user, unread = 1 }) {
             ))}
           </nav>
           <div className="header-icons">
-            <Link href="/vendor" aria-label="Chat" title="Chat">
+            <Link href="/account#notifications" aria-label="Notifications" title="Notifications">
               <Icon name="chat" />
               {unread > 0 && <span className="badge">{unread}</span>}
             </Link>
@@ -56,7 +56,7 @@ export default function Header({ user, unread = 1 }) {
         </Link>
         <div className="right">
           <Link href="/submit-listing" className="post-ad">Post Ad</Link>
-          <Link href="/vendor" aria-label="Chat" style={{ color: "var(--green)", fontSize: 20 }}>
+          <Link href="/account#notifications" aria-label="Notifications" style={{ color: "var(--green)", fontSize: 20 }}>
             <Icon name="chat" />
             {unread > 0 && <span className="badge" style={{ position: "static", marginLeft: 2 }}>{unread}</span>}
           </Link>

@@ -34,6 +34,7 @@ export default async function RootLayout({ children }) {
   const db = await supabase();
   const { data: announcementRow } = await db.from("platform_announcement").select("message,enabled").eq("id", true).eq("enabled", true).maybeSingle();
   const announcement = announcementRow?.message || "";
+  const { count: unread } = user ? await db.from("notifications").select("id", { count: "exact", head: true }).eq("user_id", user.id).is("read_at", null) : { count: 0 };
 
   return (
     <html lang="en">
@@ -45,7 +46,7 @@ export default async function RootLayout({ children }) {
           </div>
         ) : null}
         <PageAnalytics />
-        <Header user={user ? { role: user.role } : null} unread={0} />
+        <Header user={user ? { role: user.role } : null} unread={unread || 0} />
         <CartProvider>
           <main>{children}</main>
         </CartProvider>

@@ -12,10 +12,10 @@ Current status: **Supabase-backed preview; not ready for real business or custom
 
 - Real payment provider integration in USD: checkout, verified signed webhooks, idempotency, order state, refunds, reconciliation and a clear payout model. No payment is currently collected.
 - Plans, subscription billing, renewals, access expiration and administration; platform payment reporting and refund controls.
-- Full quote and booking lifecycles, availability, time zones, calendar conflict protection, communications, notifications and customer/vendor history. Current requests are basic only.
-- Storefront assets and uploads, rich product management, inventory, product categories, customer addresses and profile, customer lists, moderation, message replies and notifications.
-- Category-specific feature flags, subdomain requests and approvals, wildcard DNS/hosting and store offline/expiry handling.
-- Admin settings and communications, review moderation, comprehensive audit log, and end-to-end security and role tests.
+- Complete quote and booking lifecycles, local-time scheduling, cancellation/rescheduling, concurrent load testing, email notifications and customer/vendor history. The preview has vendor-managed UTC availability slots and one accepted request per slot.
+- Storefront assets and uploads, rich product management and inventory, product categories, customer lists and complete communication history. The preview supports editable listings, private customer profiles, a single vendor reply per message and limited in-app alerts.
+- Full category-specific feature flags, wildcard DNS/hosting and store offline/expiry handling. The preview can close new category applications and record subdomain requests/decisions, but does not provision or route subdomains.
+- Full admin settings and communications, comprehensive audit log, and end-to-end security and role tests. Review moderation is available in preview.
 
 No loan or lending features are in scope.
 
@@ -31,4 +31,8 @@ The application now uses Supabase Auth and the marketplace schema for storefront
 
 ## Admin preview update
 
-Admin announcement controls, a paginated audit view for the actions currently recorded, and approximate anonymous public page-view totals were added. Page views are not unique visitors and are untrusted; rate limiting, abuse protection, privacy/legal review and scheduled retention remain necessary. Audit coverage, payment and subscription administration, category feature flags, subdomains, and production security remain incomplete.
+Admin announcement controls, a paginated audit view for the actions currently recorded, and approximate anonymous public page-view totals were added. Page views are not unique visitors and are untrusted; rate limiting, abuse protection, privacy/legal review and scheduled retention remain necessary. Audit coverage, payment and subscription administration, full category feature flags, subdomain provisioning, and production security remain incomplete.
+
+## Marketplace workflow preview update
+
+Private customer profiles, vendor listing editing, one vendor reply per customer message, limited in-app notifications, category application controls, subdomain request decisions and UTC booking slots are implemented. Slots cannot overlap; at most one request per slot can be accepted. Existing free-form bookings remain visible but do not gain conflict protection. These are preview features: database permission and sequential conflict tests passed, but browser end-to-end, concurrency/load, rate-limiting, retention and production security tests remain. Subdomain approval is not DNS provisioning; no subscription or payment is activated.
