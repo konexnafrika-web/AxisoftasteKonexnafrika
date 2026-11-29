@@ -6,7 +6,7 @@ import TypedHeading from "@/components/home/TypedHeading";
 import StoreCard from "@/components/StoreCard";
 import Icon from "@/components/icons";
 import { CATEGORIES, LOCATIONS, PLANS, TYPES } from "@/lib/constants";
-import { publicMarketplace } from "@/lib/marketplace";
+import { publicMarketplace, publicMarketplaceCounts } from "@/lib/marketplace";
 
 const LOC_TILES = [
   { slug: "arizona", name: "Arizona", grad: "linear-gradient(135deg,#009d00,#181b31)" },
@@ -17,7 +17,7 @@ const LOC_TILES = [
 ];
 
 export default async function HomePage() {
-  const {stores:approved, products} = await publicMarketplace();
+  const [{stores:approved, products}, stats] = await Promise.all([publicMarketplace(), publicMarketplaceCounts()]);
   const featured = approved.filter(s => s.featured).slice(0, 6);
 
   const counts = {};
@@ -108,7 +108,7 @@ export default async function HomePage() {
           backgroundAttachment: "fixed", padding: "90px 0",
         }}
       >
-        <Counters businesses={approved.length} listings={products.filter(p => p.status === "active" && approved.some(s => s.id === p.storeId)).length} locations={new Set(approved.map(s => s.location)).size} />
+        <Counters stats={stats} />
       </section>
 
       <section style={{ padding: "60px 0", background: "#fff", textAlign: "center" }}><div className="container-k"><h2 className="section-title">Grow your business with Konexn Afrika</h2><p>Create your storefront and connect with your community.</p><Link href="/submit-listing" className="btn-green" style={{marginTop:20}}>Create a storefront</Link></div></section>

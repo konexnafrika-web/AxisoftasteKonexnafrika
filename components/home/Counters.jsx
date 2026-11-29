@@ -1,6 +1,5 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import Icon from "@/components/icons";
 
 const ICONS = {
   ads: <path d="M4 4h16v12H7l-3 4z" />,
@@ -8,49 +7,50 @@ const ICONS = {
   verified: <><path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z" /><path d="M9 12l2 2 4-4" /></>,
 };
 
-function Counter({ target, label, icon, suffix = "+" }) {
-  const [val, setVal] = useState(0);
+function Counter({ target, label, icon }) {
+  const [value, setValue] = useState(target === null ? null : 0);
   const ref = useRef(null);
-  const started = useRef(false);
   useEffect(() => {
-    const obs = new IntersectionObserver((entries) => {
-      if (entries[0].isIntersecting && !started.current) {
-        started.current = true;
-        const start = performance.now();
-        const dur = 1600;
-        const tick = (now) => {
-          const p = Math.min((now - start) / dur, 1);
-          const eased = 1 - Math.pow(1 - p, 3);
-          setVal(Math.floor(eased * target));
-          if (p < 1) requestAnimationFrame(tick);
-        };
-        requestAnimationFrame(tick);
-      }
-    });
-    if (ref.current) obs.observe(ref.current);
-    return () => obs.disconnect();
+    if (target === null) { setValue(null); return; }
+    let frame;
+    let started = false;
+    let observer;
+    const start = () => {
+      if (started) return;
+      started = true;
+      if (target === 0 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) { setValue(target); return; }
+      const startTime = performance.now();
+      const tick = (now) => {
+        const progress = Math.min((now - startTime) / 1600, 1);
+        setValue(Math.floor((1 - Math.pow(1 - progress, 3)) * target));
+        if (progress < 1) frame = requestAnimationFrame(tick);
+      };
+      frame = requestAnimationFrame(tick);
+    };
+    setValue(0);
+    if ('IntersectionObserver' in window) {
+      observer = new IntersectionObserver((entries) => { if (entries.some(entry => entry.isIntersecting)) start(); });
+      if (ref.current) observer.observe(ref.current);
+    } else start();
+    return () => { observer?.disconnect(); if (frame) cancelAnimationFrame(frame); };
   }, [target]);
+  const accessibleValue = target === null ? 'temporarily unavailable' : target.toLocaleString('en-US');
   return (
-    <div className="counter-col" ref={ref}>
-      <svg className="cicon" viewBox="0 0 24 24" fill="none" stroke="#009d00" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-        {ICONS[icon]}
-      </svg>
-      <div>
-        <div className="num">{val}{suffix}</div>
-        <div className="lbl">{label}</div>
-      </div>
+    <div className="counter-col" ref={ref} aria-label={`${label}: ${accessibleValue}`}>
+      <svg className="cicon" viewBox="0 0 24 24" fill="none" stroke="#009d00" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{ICONS[icon]}</svg>
+      <div aria-hidden="true"><div className="num">{value === null ? '—' : value.toLocaleString('en-US')}</div><div className="lbl">{label}</div></div>
     </div>
   );
 }
 
-export default function Counters({ businesses, listings, locations }) {
+export default function Counters({ stats }) {
   return (
-    <section className="counter-section">
+    <div className="counter-section">
       <div className="container-k" style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 30 }}>
-        <Counter target={listings} label="Listings" icon="ads" suffix="" />
-        <Counter target={businesses} label="Businesses" icon="users" suffix="" />
-        <Counter target={locations} label="States represented" icon="verified" suffix="" />
+        <Counter target={stats?.listings ?? null} label="Active listings" icon="ads" />
+        <Counter target={stats?.businesses ?? null} label="Businesses" icon="users" />
+        <Counter target={stats?.locations ?? null} label="States & DC represented" icon="verified" />
       </div>
-    </section>
+    </div>
   );
 }
