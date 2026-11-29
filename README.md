@@ -1,1 +1,7 @@
-# AxisoftasteKonexnafrika
+# Konexn Afrika marketplace preview
+
+The Next.js app uses Supabase Auth and the row-level-secured schema in `supabase/migrations`. Configure `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` in `.env.local`, then run `npm install` and `npm run dev`. Use the publishable/anon key, never the service-role key, in browser-visible environment variables.
+
+This is a **preview**, not a production-ready marketplace. It supports email/password signup, login, password recovery, user-created storefront applications, admin approval/rejection/suspension, product listings, reviews, quote/booking requests, and unpaid order requests. The first administrator must be explicitly granted membership in `public.admin_members` by a trusted database administrator after their account is created. There are no built-in demo credentials.
+
+Google sign-in requires the Google provider to be configured in Supabase Auth and the correct redirect URLs to be allowlisted. Supabase's default email service is restricted and is not suitable for general public signup; configure custom SMTP before launch. Payments are not configured, and no payment is collected. See `DEPLOYMENT-ROADMAP.md` for remaining work before accepting real business/customer data.

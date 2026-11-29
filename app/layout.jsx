@@ -1,0 +1,52 @@
+import "./globals.css";
+import Header from "@/components/Header";
+import Footer from "@/components/Footer";
+import Floating from "@/components/Floating";
+import CartProvider from "@/components/cart/CartProvider";
+import { getSessionUser } from "@/lib/auth";
+
+
+export const dynamic = "force-dynamic";
+
+export const metadata = {
+  metadataBase: new URL("https://konexnafrika.com"),
+  title: {
+    default: "Konexn Afrika Business Marketplace - Konexn Afrika",
+    template: "%s - Konexn Afrika",
+  },
+  description:
+    "Konexn Afrika connects and promotes African-owned businesses in the USA. Discover, support and shop from verified African entrepreneurs.",
+  openGraph: {
+    title: "Konexn Afrika Business Marketplace",
+    description: "Find and support African Owned Business in USA",
+    images: ["/logo/photo-og.jpg"],
+    type: "website",
+  },
+  twitter: { card: "summary_large_image", site: "@KonexnAfrika" },
+  icons: { icon: "/favicon.ico" },
+  robots: { index: true, follow: true },
+};
+
+export default async function RootLayout({ children }) {
+  const user = await getSessionUser();
+  const announcement = "";
+
+  return (
+    <html lang="en">
+      <body>
+        <div style={{background:"#fff7d6",color:"#614b00",textAlign:"center",padding:"7px",fontSize:13}}>Preview in development — payments and some features are not yet available.</div>
+        {announcement ? (
+          <div className="ticker" aria-label="Announcement">
+            <span className="track">{announcement} &nbsp; • &nbsp; {announcement} &nbsp; • &nbsp; {announcement} &nbsp; • &nbsp;</span>
+          </div>
+        ) : null}
+        <Header user={user ? { role: user.role } : null} unread={0} />
+        <CartProvider>
+          <main>{children}</main>
+        </CartProvider>
+        <Footer />
+        <Floating />
+      </body>
+    </html>
+  );
+}
