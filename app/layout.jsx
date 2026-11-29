@@ -19,11 +19,11 @@ export const metadata = {
   openGraph: {
     title: "Konexn Afrika Business Marketplace",
     description: "Find and support African Owned Business in USA",
-    images: ["/logo/photo-og.jpg"],
+    images: ["/images/wordpress/cropped-photo.jpg"],
     type: "website",
   },
   twitter: { card: "summary_large_image", site: "@KonexnAfrika" },
-  icons: { icon: "/favicon.ico" },
+  icons: { icon: "/images/wordpress/cropped-photo.jpg" },
   robots: { index: true, follow: true },
 };
 

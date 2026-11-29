@@ -28,10 +28,11 @@ export default async function HomePage() {
     <div>
       {/* S1 Hero */}
       <section
+        className="home-hero"
         style={{
           background: "linear-gradient(rgba(0,0,0,.49),rgba(0,0,0,.49)), radial-gradient(circle at 30% 20%, #0b3d0b 0%, #181b31 70%)",
           backgroundSize: "cover", backgroundPosition: "center",
-          padding: "190px 0", textAlign: "center",
+          textAlign: "center",
         }}
       >
         <div className="container-k">
@@ -67,7 +68,7 @@ export default async function HomePage() {
       <section style={{ padding: "60px 0 45px", background: "var(--bg-soft)" }}>
         <div className="container-k">
           <h2 className="section-title" style={{ fontSize: 36, color: "var(--heading)" }}>Popular Categories</h2>
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(4,1fr)", gap: 22 }}>
+          <div className="home-category-grid">
             {CATEGORIES.map((c) => (
               <Link key={c.slug} href={`/businesses?category=${c.slug}`} className="cat-card">
                 <span className="icon"><Icon name={c.icon} size={30} /></span>
@@ -83,14 +84,14 @@ export default async function HomePage() {
       <section style={{ padding: "60px 0 0" }}>
         <div className="container-k">
           <h2 style={{ fontSize: 30, fontWeight: 700, marginBottom: 25 }}>Popular Locations</h2>
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 2fr", gap: 16 }}>
+          <div className="home-location-row home-location-first">
             {LOC_TILES.slice(0, 3).map((l) => (
               <Link key={l.slug} href={`/businesses?location=${l.slug}`} className="loc-tile" style={{ background: l.grad }}>
                 <div className="label"><div className="nm">{l.name}</div><div className="ct">{approved.filter(s => s.location === l.slug).length} Businesses</div></div>
               </Link>
             ))}
           </div>
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16, marginTop: 16, paddingBottom: 75 }}>
+          <div className="home-location-row home-location-second">
             {LOC_TILES.slice(3).map((l) => (
               <Link key={l.slug} href={`/businesses?location=${l.slug}`} className="loc-tile" style={{ background: l.grad }}>
                 <div className="label"><div className="nm">{l.name}</div><div className="ct">{approved.filter(s => s.location === l.slug).length} Businesses</div></div>
@@ -114,10 +115,8 @@ export default async function HomePage() {
 
       {/* S10 App */}
       <section style={{ padding: "50px 0" }}>
-        <div className="container-k" style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 30, alignItems: "center" }}>
-          <div style={{ background: "linear-gradient(135deg,#009d00,#181b31)", borderRadius: 12, height: 237, display: "flex", alignItems: "center", justifyContent: "center", color: "#fff", fontWeight: 700 }}>
-            App Preview
-          </div>
+        <div className="container-k home-app-grid">
+          <div><img src="/images/wordpress/app-preview.png" alt="Konexn Afrika app on mobile devices" style={{ width: "100%", height: "auto" }} /></div>
           <div>
             <h2 style={{ fontSize: 34, fontWeight: 700, color: "#222" }}>
               Try Our <span style={{ color: "#009d00" }}>Konexn Afrika</span> App

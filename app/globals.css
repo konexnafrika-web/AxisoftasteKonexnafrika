@@ -302,3 +302,46 @@ a:hover { color: var(--yellow); }
 .community-carousel .carousel-dots button { width: 12px; height: 12px; }
 @media (max-width: 700px) { .community-carousel { grid-template-columns: 1fr; } .community-carousel-art { height: 370px; } }
 @media (prefers-reduced-motion: reduce) { .carousel-track { transition: none; } }
+
+/* Layout and public content matched to the current WordPress site. */
+.home-hero { padding: 190px 0; }
+.home-category-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
+.home-location-row { display: grid; gap: 16px; }
+.home-location-first { grid-template-columns: 1fr 1fr 2fr; }
+.home-location-second { grid-template-columns: 1fr 1fr; margin-top: 16px; padding-bottom: 75px; }
+.home-app-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 30px; align-items: center; }
+.hs-field { text-align: left; background: #fff; border-top: 0; border-bottom: 0; border-left: 0; }
+.original-carousel img { display: block; width: 100%; height: auto; border-radius: 5%; }
+.original-carousel .carousel-dots { gap: 10px; }
+.original-carousel .carousel-dots button { width: 10px; height: 10px; }
+.carousel-pause { display: block; margin: 14px auto 0; padding: 5px 10px; background: transparent; border: 0; color: #646464; text-decoration: underline; cursor: pointer; }
+.about-intro { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 30px; padding-top: 67px; padding-bottom: 75px; }
+.about-intro img { display: block; width: 100%; height: auto; }
+.about-intro p { text-align: justify; margin: 0 0 22px; }
+.about-section { background: var(--bg-soft); padding: 60px 0 65px; }
+.about-steps, .about-testimonials { display: grid; gap: 22px; }
+.about-steps { grid-template-columns: repeat(4, 1fr); }
+.about-testimonials { grid-template-columns: repeat(3, 1fr); }
+.about-step, .about-quote { padding: 30px; background: #fff; }
+.about-step svg { color: var(--green); margin-bottom: 20px; }
+.about-step h3, .about-quote h3 { font-size: 20px; }
+.contact-content { padding-top: 70px; padding-bottom: 70px; }
+.contact-map iframe { width: 100%; height: 400px; border: 1px solid #ededed; }
+.contact-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; padding-top: 50px; }
+@media (max-width: 991px) {
+  .home-hero { padding: 100px 0 90px; }
+  .home-category-grid { grid-template-columns: repeat(3, 1fr); }
+  .about-steps { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 767px) {
+  .home-hero { padding: 30px 0 35px; }
+  .home-hero h1 { font-size: 32px !important; line-height: 1.2 !important; }
+  .hero-search { height: auto; flex-direction: column; overflow: visible; }
+  .hero-search .hs-field, .hero-search .hs-search { min-height: 55px; width: 100%; border-bottom: 1px solid var(--line); }
+  .home-category-grid { grid-template-columns: repeat(2, 1fr); }
+  .home-location-first, .home-location-second, .home-app-grid, .about-intro, .about-testimonials, .contact-columns { grid-template-columns: 1fr; }
+  .home-app-grid { text-align: center; }
+  .home-location-row .loc-tile { width: 100%; }
+  .counter-section > .container-k { grid-template-columns: 1fr !important; }
+}
+@media (max-width: 480px) { .home-category-grid, .about-steps { grid-template-columns: 1fr; } }

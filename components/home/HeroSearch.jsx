@@ -28,14 +28,14 @@ export default function HeroSearch() {
 
   return (
     <form className="hero-search" onSubmit={submit}>
-      <div className="hs-field" onClick={() => setModal("loc")}>
+      <button type="button" className="hs-field" onClick={() => setModal("loc")}>
         <span className="hs-label">Select Location</span>
         <span className="hs-value">{loc ? loc.name : "Any location"}</span>
-      </div>
-      <div className="hs-field" onClick={() => setModal("cat")}>
+      </button>
+      <button type="button" className="hs-field" onClick={() => setModal("cat")}>
         <span className="hs-label">Select Category</span>
         <span className="hs-value">{cat ? cat.name : "Any category"}</span>
-      </div>
+      </button>
       <select className="hs-field hs-select" value={type} onChange={(e) => setType(e.target.value)}>
         <option value="">Select Type</option>
         {TYPES.map((t) => (

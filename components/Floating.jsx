@@ -25,9 +25,9 @@ export default function Floating() {
           <span className="chaty-label" onClick={open} style={{ cursor: "pointer" }}>Talk to us</span>
         )}
         <div className={`chaty-menu ${menuOpen ? "open" : ""}`}>
-          <a className="c-phone" href="tel:3015501231"><Icon name="phone" size={18} /> Phone</a>
+          <a className="c-phone" href="tel:3015501689"><Icon name="phone" size={18} /> Phone</a>
           <a className="c-wa" href="https://wa.me/13015501231" target="_blank" rel="noopener noreferrer"><Icon name="whatsapp" size={18} /> WhatsApp</a>
-          <a className="c-mail" href="mailto:hello@konexnafrika.com"><Icon name="mail" size={18} /> Email</a>
+          <a className="c-mail" href="mailto:developer@konexnafrika.com"><Icon name="mail" size={18} /> Email</a>
           <a href="#" onClick={(e) => { e.preventDefault(); setMenuOpen(false); }} style={{ color: "#999", fontSize: 13, justifyContent: "center" }}>Hide</a>
         </div>
         <button className="chaty-btn" aria-label="Chat with us" onClick={open}>
