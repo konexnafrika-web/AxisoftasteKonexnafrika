@@ -4,7 +4,7 @@ Current status: **Supabase-backed preview; not ready for real business or custom
 
 ## Required foundation
 
-- A dedicated Supabase project has been provisioned and initial SQL migrations applied. The app uses Supabase Auth and Postgres. Expand cross-tenant tests to cover every operation, verify application flows against the deployed database, and designate a real super-admin through a secure bootstrap procedure.
+- A dedicated Supabase project has been provisioned and initial SQL migrations applied. The app uses Supabase Auth and Postgres. Expand cross-tenant tests to cover every operation, verify application flows against the deployed database, and review super-admin bootstrap and recovery procedures.
 - Configure secret management, verified email, password recovery, rate limits and abuse protection, secure session lifecycle, backups, error monitoring and retention. Review personal data, published legal policies and accessibility.
 - Establish CI and end-to-end tests, staging environments and migration/rollback procedures. Configure Vercel environment variables and verify all key workflows against the actual deployed database before production promotion.
 
@@ -23,7 +23,7 @@ No loan or lending features are in scope.
 
 The new Supabase project contains the schema in `supabase/migrations`, including protected admin membership, storefront moderation with auditing, tenant-scoped policies, quote/booking requests, and atomic unpaid order-request operations. Transactional SQL checks were run for cross-vendor request isolation, self-approval denial, admin moderation/audit, public store visibility, and server-side order pricing/rollback. No sample users were added.
 
-The application is connected to this schema. The preview authentication redirect is configured; production SMTP and an actual super-admin have not been configured.
+The application is connected to this schema. The preview authentication redirect is configured; production SMTP has not been configured. An administrator has been assigned to a verified Google account in the preview database.
 
 ## Preview migration update
 
@@ -38,3 +38,7 @@ Admin announcement controls, a paginated audit view for the actions currently re
 Private customer profiles, vendor listing editing, one vendor reply per customer message, limited in-app notifications, category application controls, subdomain request decisions and UTC booking slots are implemented. Slots cannot overlap; at most one request per slot can be accepted. Existing free-form bookings remain visible but do not gain conflict protection. These are preview features: database permission and sequential conflict tests passed, but browser end-to-end, concurrency/load, rate-limiting, retention and production security tests remain. Subdomain approval is not DNS provisioning; no subscription or payment is activated.
 
 Store cover uploads are limited to one public image per store. The server converts accepted JPEG/PNG/WebP uploads to WebP; storage policies restrict writes to the owning store. The Storage API and full upload workflow have not yet been tested end to end, and rate limiting, quotas, moderation and cleanup are still required.
+
+## Order reporting and audit update
+
+The admin preview now has a paginated report of customers, order-request items, USD price snapshots and unpaid status. Selected actions across stores, listings, requests, messages, reviews, bookings, profiles and orders are recorded in the audit log from installation onward. Historical activity is not backfilled and the log remains incomplete. It records order requests, not verified payments; payment-provider integration, signed webhooks, refunds, reconciliation, payment-event history, retention and access review remain required.
