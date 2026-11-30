@@ -2,7 +2,6 @@ import Link from "next/link";
 import HeroSearch from "@/components/home/HeroSearch";
 import Carousel from "@/components/home/Carousel";
 import Counters from "@/components/home/Counters";
-import TypedHeading from "@/components/home/TypedHeading";
 import StoreCard from "@/components/StoreCard";
 import Icon from "@/components/icons";
 import { CATEGORIES, LOCATIONS, PLANS, TYPES } from "@/lib/constants";
@@ -27,22 +26,11 @@ export default async function HomePage() {
   return (
     <div>
       {/* S1 Hero */}
-      <section
-        className="home-hero"
-        style={{
-          background: "linear-gradient(rgba(0,0,0,.49),rgba(0,0,0,.49)), radial-gradient(circle at 30% 20%, #0b3d0b 0%, #181b31 70%)",
-          backgroundSize: "cover", backgroundPosition: "center",
-          textAlign: "center",
-        }}
-      >
-        <div className="container-k">
-          <TypedHeading />
-          <p style={{ fontSize: 18, fontWeight: 500, color: "#e5e5e5", margin: "10px 0 30px" }}>
-            Discover African-owned businesses across the USA
-          </p>
-          <div style={{ padding: "30px 0 50px" }}>
-            <HeroSearch />
-          </div>
+      <section className="home-hero">
+        <div className="container-k home-hero-content">
+          <h1>Welcome To Konexn Afrika Business Marketplace</h1>
+          <p>Search African-owned businesses in the USA</p>
+          <HeroSearch />
         </div>
       </section>
 
