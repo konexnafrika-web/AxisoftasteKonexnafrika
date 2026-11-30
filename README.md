@@ -24,6 +24,12 @@ Store owners can upload one public cover (JPEG, PNG or WebP, max 2 MB); the serv
 
 The admin order report displays the customer email, item price snapshots and quantities, requested totals in USD, order status and unpaid status. It is not a payment ledger: no online payments are configured and direct arrangements outside the platform are unknown. Selected marketplace events are logged from the time the audit triggers were installed. Historical events are not backfilled, the log is not comprehensive, and sensitive message content and addresses are excluded. Payment capture, refunds, provider settlement, signed webhook verification, reconciliation and payment-event audit remain to be implemented and tested.
 
+## Private visitor log
+
+When `VISIT_LOG_ENABLED=true` and `SUPABASE_VISIT_LOG_KEY` is configured in Vercel production, the app records time, broad page category, Vercel-provided IP, and the verified account ID for signed-in visitors. Admin report joins the current name and email; anonymous visits remain anonymous and are not retroactively linked to accounts. This is separate from aggregate counts and never stores full paths, queries or referrers. A visitor's prior opt-out, Global Privacy Control and Do Not Track suppress both analytics types. Blockers, disabled JavaScript, server errors, a per-IP abuse limit and proxy addresses make the log incomplete and untrusted.
+
+Only the service-role writer can record detailed visits; the server-only key is powerful and must never appear in public environment variables or Git. Only confirmed platform admins can invoke the audited paginated report; direct table access is revoked for browser roles. A daily pg_cron job deletes records older than 30 days from the active database; backups and provider logs can persist. Review retention, backup practices, access, consent and jurisdiction-specific legal requirements before enabling. `supabase/migrations/202611290014_private_visit_log.sql` requires pg_cron. A production-only flag defaults off; preview and local environments do not record detailed visits. Browser-based, concurrency, abuse and authenticated end-to-end testing are still required.
+
 ## AdSense readiness
 
 Ads are disabled. See `ADSENSE-READINESS.md` for consent, legal, content moderation, verification, ads.txt, testing and launch prerequisites. The analytics opt-out control is not an advertising CMP.
