@@ -3,10 +3,13 @@ import { useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { createBrowserClient } from "@supabase/ssr";
+import { safeNext } from "@/lib/auth-navigation.mjs";
 
-async function googleSignIn(setErr) {
+async function googleSignIn(setErr, next) {
   const sb=createBrowserClient(process.env.NEXT_PUBLIC_SUPABASE_URL,process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY);
-  const {error}=await sb.auth.signInWithOAuth({provider:"google",options:{redirectTo:`${window.location.origin}/auth/callback`}});
+  const callback = new URL("/auth/callback", window.location.origin);
+  if (next && safeNext(next) !== "/auth/landing") callback.searchParams.set("next", safeNext(next));
+  const {error}=await sb.auth.signInWithOAuth({provider:"google",options:{redirectTo:callback.toString()}});
   if(error)setErr(error.message);
 }
 
@@ -30,7 +33,7 @@ function GoogleSignIn({ onClick }) {
 export function LoginForm() {
   const router = useRouter();
   const params = useSearchParams();
-  const next = params.get("next")?.startsWith("/") && !params.get("next")?.startsWith("//") ? params.get("next") : "/account";
+  const next = safeNext(params.get("next"));
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [err, setErr] = useState("");
@@ -54,7 +57,7 @@ export function LoginForm() {
       <h2 style={{ textAlign: "center", marginBottom: 6 }}>Welcome Back</h2>
       <p className="muted" style={{ textAlign: "center", marginBottom: 20 }}>Log in to your Konexn Afrika account</p>
       {err && <div className="field-error" style={{ marginBottom: 12 }}>{err}</div>}
-      <GoogleSignIn onClick={() => googleSignIn(setErr)} />
+      <GoogleSignIn onClick={() => googleSignIn(setErr, next)} />
       <div className="field">
         <label>Email*</label>
         <input className="input" value={email} onChange={(e) => setEmail(e.target.value)} required />
