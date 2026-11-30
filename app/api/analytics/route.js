@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import { supabase } from '@/lib/supabase/server';
-import { visitWriter } from '@/lib/supabase/visit-writer';
+import { recordPrivateVisit } from '@/lib/supabase/visit-writer';
 import { trustedVisitorIp } from '@/lib/visitor-log.mjs';
 
 const pages = new Set(['home','businesses','storefront','about','contact','blog','faqs','other']);
@@ -13,15 +13,13 @@ export async function POST(req) {
   const db = await supabase();
   const { error } = await db.rpc('record_public_page_view', { p_page: input.page });
   try {
-    const writer = visitWriter();
     const ip = trustedVisitorIp(req.headers, process.env.VERCEL_ENV);
-    if (writer && ip) {
+    if (process.env.VISIT_LOG_ENABLED === 'true' && ip) {
       const { data, error: authError } = await db.auth.getUser();
       // Missing a session is normal for anonymous visitors; other auth failures
       // must not be incorrectly attributed to an anonymous visitor.
       if (!authError || authError.name === 'AuthSessionMissingError') {
-        const { error: visitError } = await writer.rpc('record_private_visit', { p_page: input.page, p_ip: ip, p_user: data?.user?.id || null });
-        if (visitError) console.error('Unable to record private visit');
+        await recordPrivateVisit(input.page, ip, data?.user?.id || null);
       } else console.error('Unable to verify visit identity');
     }
   } catch {

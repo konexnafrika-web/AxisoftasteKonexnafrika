@@ -94,7 +94,7 @@ export default async function Admin({ searchParams }) {
   if(active==='overview') {
     [data, secondary] = await Promise.all([db.from('site_page_views').select('page,views').gte('view_date',since).lte('view_date',today),db.from('audit_log').select('*').order('created_at',{ascending:false}).order('id',{ascending:false}).limit(5)]);
   } else if(active==='analytics') {
-    const detailedEnabled=process.env.VISIT_LOG_ENABLED === 'true' && process.env.VERCEL_ENV === 'production' && !!process.env.SUPABASE_VISIT_LOG_KEY;
+    const detailedEnabled=process.env.VISIT_LOG_ENABLED === 'true' && process.env.VERCEL_ENV === 'production';
     [data, secondary]=await Promise.all([db.from('site_page_views').select('view_date,page,views').gte('view_date',since).lte('view_date',today).order('view_date',{ascending:false}),detailedEnabled ? db.rpc('admin_visit_log',{p_page:visitPage}) : Promise.resolve(null)]);
   }
   else if(active==='stores') { const [stores,registration,verification,documents]=await Promise.all([db.from('stores').select('*').order('created_at',{ascending:false}),db.from('store_registration').select('store_id,registration_status'),db.from('business_verification').select('*'),db.from('business_documents').select('store_id,uploaded_at')]); data=stores; secondary=registration; if(verification.error || documents.error)throw new Error('Business reviews unavailable'); data.verification=verification.data; data.documents=documents.data; }

@@ -35,3 +35,6 @@ jobs:
         run: npm run test:smoke
         env:
           SMOKE_BASE_URL: https://axisoftastekonexnafrika.vercel.app
+      - name: Temporary anonymous analytics verification
+        run: |
+          node -e 'fetch("https://axisoftastekonexnafrika.vercel.app/api/analytics", {method:"POST", headers:{"Content-Type":"application/json", "Origin":"https://axisoftastekonexnafrika.vercel.app"}, body:JSON.stringify({page:"faqs"})}).then(r=>{console.log("Analytics status:",r.status);if(r.status!==204)process.exitCode=1}).catch(e=>{console.error(e);process.exitCode=1})'
