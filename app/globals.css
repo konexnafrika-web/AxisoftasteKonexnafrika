@@ -549,3 +549,25 @@ a:hover { color: var(--yellow); }
 .contact-map-placeholder { min-height: 230px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 16px; padding: 24px; background: #f3f7f3; border: 1px solid #e1ebe3; }
 .contact-map-placeholder p { max-width: 500px; margin: 0; }
 .report-content-link { display: inline-block; margin-top: 8px; font-size: 13px; text-decoration: underline; }
+
+/* Store owner dashboard, using the shared workspace shell. */
+.vendor-store-list { border-bottom:1px solid #ebf0ec; padding:4px 0 12px; }
+.vendor-store-list .admin-nav-group { padding-top:14px; }
+.vendor-store-link { display:flex; align-items:center; gap:9px; padding:8px 12px; color:#596c60; font-size:13px; border-radius:8px; line-height:1.35; overflow-wrap:anywhere; }
+.vendor-store-link svg { flex:none; }
+.vendor-store-link.is-selected { color:#087b30; background:#f0f8f1; font-weight:700; }
+.vendor-new-store { display:inline-block; color:#087b30; font-size:12px; font-weight:700; padding:8px 12px 0; }
+.vendor-store-heading { display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between; align-items:center; margin-bottom:24px; padding:18px 22px; background:#fff; border:1px solid #e3eae5; border-radius:12px; }
+.vendor-store-heading h2 { margin:4px 0; font-size:20px; color:#183025; overflow-wrap:anywhere; }
+.vendor-store-heading p:not(.admin-eyebrow) { font-size:13px; color:#718078; margin:0; }
+.vendor-status { text-transform:capitalize; color:#087b30; }
+.vendor-status-note { font-size:12px; color:#6f7e73; background:#f2f5f2; border-radius:20px; padding:6px 12px; }
+.vendor-empty { text-align:center; padding:55px 24px; }
+.vendor-empty .admin-stat-icon { margin:0 auto 14px; }
+.vendor-empty p { margin:0 auto 20px; max-width:440px; }
+.vendor-form-heading { margin-top:28px; }
+.vendor-workspace details summary { cursor:pointer; color:#284c35; font-weight:600; }
+.vendor-workspace .dash-list form { margin-top:10px; }
+.vendor-workspace .dash-list select { min-width:160px; }
+.vendor-workspace .admin-panel form > .field:first-child { margin-top:16px; }
+@media(max-width:850px) { .admin-mobile-menu .vendor-store-list { padding:4px 0 12px; } }
