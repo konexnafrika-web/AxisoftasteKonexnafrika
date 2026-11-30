@@ -43,7 +43,7 @@ export default function Header({ user, unread = 1 }) {
               <Icon name="user" />
             </Link>
             <Link href="/submit-listing" className="btn-green" style={{ height: 52, borderRadius: 50, fontSize: 15 }}>
-              <Icon name="plus" size={16} /> Post Ad
+              <Icon name="plus" size={16} /> Open Shop
             </Link>
           </div>
         </div>
@@ -55,7 +55,7 @@ export default function Header({ user, unread = 1 }) {
           <Logo height={32} />
         </Link>
         <div className="right">
-          <Link href="/submit-listing" className="post-ad">Post Ad</Link>
+          <Link href="/submit-listing" className="open-shop">Open Shop</Link>
           <Link href="/account#notifications" aria-label="Notifications" style={{ color: "var(--green)", fontSize: 20 }}>
             <Icon name="chat" />
             {unread > 0 && <span className="badge" style={{ position: "static", marginLeft: 2 }}>{unread}</span>}
@@ -85,7 +85,7 @@ export default function Header({ user, unread = 1 }) {
             </Link>
           ))}
           <Link href="/submit-listing" onClick={() => setOpen(false)} style={{ color: "var(--green)", fontWeight: 700 }}>
-            Post Ad
+            Open Shop
           </Link>
         </div>
       </div>

@@ -272,7 +272,7 @@ a:hover { color: var(--yellow); }
   .mobile-bar { display: flex; align-items: center; justify-content: space-between; height: 52px; background: #fff; position: sticky; top: 0; z-index: 1000; padding: 0 15px; box-shadow: 0 1px 3px rgba(0,0,0,.06); }
   .mobile-bar .logo { height: 32px; }
   .mobile-bar .right { display: flex; align-items: center; gap: 12px; }
-  .mobile-bar .post-ad { font-size: 14px; padding: 5px 10px; border-radius: var(--pill); background: var(--green); color: #fff; }
+  .mobile-bar .open-shop { font-size: 14px; padding: 5px 10px; border-radius: var(--pill); background: var(--green); color: #fff; }
   .listing-card { flex-direction: column; }
   .listing-thumb { width: 100%; height: 180px; }
   .listing-right { width: 100%; text-align: left; }
