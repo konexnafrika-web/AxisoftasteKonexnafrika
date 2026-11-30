@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import Logo from "./Logo";
 import Icon from "./icons";
+import { showOpenShop } from "@/lib/store-registration.mjs";
 
 const NAV = [
   { href: "/", label: "Home" },
@@ -42,9 +43,9 @@ export default function Header({ user, unread = 1 }) {
             <Link href={accountHref} aria-label="Login/Register" title="Login/Register">
               <Icon name="user" />
             </Link>
-            <Link href="/submit-listing" className="btn-green" style={{ height: 52, borderRadius: 50, fontSize: 15 }}>
+            {showOpenShop(user) && <Link href="/submit-listing" className="btn-green" style={{ height: 52, borderRadius: 50, fontSize: 15 }}>
               <Icon name="plus" size={16} /> Open Shop
-            </Link>
+            </Link>}
           </div>
         </div>
       </header>
@@ -55,7 +56,7 @@ export default function Header({ user, unread = 1 }) {
           <Logo height={32} />
         </Link>
         <div className="right">
-          <Link href="/submit-listing" className="open-shop">Open Shop</Link>
+          {showOpenShop(user) && <Link href="/submit-listing" className="open-shop">Open Shop</Link>}
           <Link href="/account#notifications" aria-label="Notifications" style={{ color: "var(--green)", fontSize: 20 }}>
             <Icon name="chat" />
             {unread > 0 && <span className="badge" style={{ position: "static", marginLeft: 2 }}>{unread}</span>}
@@ -84,9 +85,9 @@ export default function Header({ user, unread = 1 }) {
               {n.label}
             </Link>
           ))}
-          <Link href="/submit-listing" onClick={() => setOpen(false)} style={{ color: "var(--green)", fontWeight: 700 }}>
+          {showOpenShop(user) && <Link href="/submit-listing" onClick={() => setOpen(false)} style={{ color: "var(--green)", fontWeight: 700 }}>
             Open Shop
-          </Link>
+          </Link>}
         </div>
       </div>
     </>

@@ -27,3 +27,9 @@ The admin order report displays the customer email, item price snapshots and qua
 ## AdSense readiness
 
 Ads are disabled. See `ADSENSE-READINESS.md` for consent, legal, content moderation, verification, ads.txt, testing and launch prerequisites. The analytics preference panel is not an advertising CMP.
+
+## U.S. storefront applications
+
+Applications ask for a U.S. state or Washington, DC, business information and a self-reported registration status: registered, unregistered, or unsure. The status is visible to the owner and platform admins, not public, and may be updated by the owner. It is not verified and is not a license or legal approval. No EIN, SSN or registration number is requested. Existing storefronts have no reported status until their owners provide one. Owners can still apply for additional storefronts through the vendor dashboard.
+
+The platform does not determine whether a business is legally compliant. Registration, trade-name/DBA, tax, licensing and permit obligations vary by location, structure and activity. Refer to the SBA's [business registration](https://www.sba.gov/business-guide/launch-your-business/register-your-business) and [licenses and permits](https://www.sba.gov/business-guide/launch-your-business/apply-licenses-permits) guidance and consult the relevant authorities or an adviser. Apply migration `202611290009_store_registration.sql` before deploying the corresponding app; `supabase/tests/store_registration.sql` tests access and submission in a rolled-back transaction. This guidance requires legal review before launch.

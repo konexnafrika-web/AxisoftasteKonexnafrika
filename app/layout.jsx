@@ -46,7 +46,7 @@ export default async function RootLayout({ children }) {
           </div>
         ) : null}
         <PageAnalytics />
-        <Header user={user ? { role: user.role } : null} unread={unread || 0} />
+        <Header user={user ? { role: user.role, hasStore: user.hasStore } : null} unread={unread || 0} />
         <CartProvider>
           <main>{children}</main>
         </CartProvider>
