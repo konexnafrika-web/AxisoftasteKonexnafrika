@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import { supabase } from '@/lib/supabase/server';
 
-const pages = new Set(['home','businesses','storefront','about','contact','blog','faqs']);
+const pages = new Set(['home','businesses','storefront','about','contact','blog','faqs','other']);
 export async function POST(req) {
   const origin = req.headers.get('origin');
   if (origin && origin !== req.nextUrl.origin) return new NextResponse(null, { status: 403 });
