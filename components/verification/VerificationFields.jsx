@@ -9,6 +9,6 @@ export default function VerificationFields({ value = null }) {
     <div className="field"><label htmlFor="evidenceDescription">How can our team check the business is operating and your connection to it? *</label><textarea id="evidenceDescription" name="evidenceDescription" className="textarea" minLength={10} maxLength={1000} defaultValue={value?.evidence_description || ''} required/><p className="muted">For example, describe a public business website, state registry record, or how we can contact the business independently. An unregistered business can provide another way to check. Do not paste sensitive documents or numbers.</p></div>
     <div className="field"><label htmlFor="evidenceUrl">Public business or registry page (optional)</label><input id="evidenceUrl" name="evidenceUrl" className="input" type="url" maxLength={500} defaultValue={value?.evidence_url || ''} placeholder="https://"/></div>
     <div className="field"><label><input type="checkbox" name="attested" required/> I confirm this business is currently operating, and I own it or am authorized to represent it.</label></div>
-    <p className="muted">We may request more information. Document uploads are not available in this preview; please don’t send identity documents or sensitive numbers in these fields.</p>
+    <p className="muted">We may request more information. Upload one redacted proof-of-location document separately in your store profile. Do not include identity documents or sensitive numbers in these fields.</p>
   </>;
 }

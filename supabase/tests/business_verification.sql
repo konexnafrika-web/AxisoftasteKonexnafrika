@@ -27,6 +27,7 @@ do $$ begin
 end $$;
 select set_config('request.jwt.claim.sub','c1000000-0000-4000-8000-000000000001',true);
 select public.submit_business_verification(current_setting('test.business_store')::uuid,'{"applicant_name":"Test Owner","relationship":"owner","started_year":2020,"evidence_description":"Independent contact is on the business site","evidence_url":"https://example.invalid","attested":true}'::jsonb);
+select public.save_business_document(current_setting('test.business_store')::uuid,'application/pdf',encode(convert_to('%PDF-test-fixture','UTF8'),'base64'));
 select set_config('request.jwt.claim.sub','c3000000-0000-4000-8000-000000000003',true);
 do $$ begin
  if not exists(select 1 from public.business_verification where store_id=current_setting('test.business_store')::uuid and review_status='pending') then raise exception 'resubmission did not reset review'; end if;
