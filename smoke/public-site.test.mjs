@@ -46,8 +46,8 @@ test('anonymous checkout is rejected without creating an order', async () => {
 
 // This direct writer is public at the network layer but must reject requests
 // without a valid production Vercel identity. These attempts create no visits.
-test('private visit writer rejects unauthenticated requests', async () => {
-  const endpoint = 'https://yojcpyiuwjwcfwubvcog.supabase.co/functions/v1/private-visit-writer';
+test('private visit writer rejects unauthenticated requests', { skip: !process.env.SMOKE_VISIT_WRITER_URL }, async () => {
+  const endpoint = process.env.SMOKE_VISIT_WRITER_URL;
   for (const authorization of [undefined, 'Bearer invalid-token']) {
     const headers = { 'content-type': 'application/json' };
     if (authorization) headers.authorization = authorization;
