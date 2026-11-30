@@ -5,6 +5,12 @@ import Icon from "@/components/icons";
 import { useCart } from "@/components/cart/CartProvider";
 import RequestForm from "@/components/requests/RequestForm";
 
+function ReportLink({ slug, kind, id }) {
+  const subject = encodeURIComponent(`Content report: ${kind}`);
+  const body = encodeURIComponent(`Storefront slug: ${slug}\n${kind} ID: ${id}\n\nPlease describe your concern: `);
+  return <a className="report-content-link" href={`mailto:developer@konexnafrika.com?subject=${subject}&body=${body}`}>Report {kind.toLowerCase()}</a>;
+}
+
 function Stars({ value = 0 }) {
   return (
     <span style={{ color: "#e0a400", letterSpacing: 2 }}>
@@ -83,6 +89,7 @@ export default function StoreFront({ store, products, reviews, user, slots }) {
         </div>
       </div>
 
+      <div style={{ textAlign: "right", marginTop: 10 }}><ReportLink slug={store.slug} kind="Storefront" id={store.id} /></div>
       <div style={{ display: "grid", gridTemplateColumns: "1fr 273px", gap: 24, marginTop: 24, alignItems: "start" }} className="store-grid">
         <div>
           <div className="tabs">
@@ -114,6 +121,7 @@ export default function StoreFront({ store, products, reviews, user, slots }) {
                       )}
                       <button type="button" onClick={() => setTab("about")} className="btn-ghost" style={{ padding: "10px 12px" }} aria-label="About the business"><Icon name="eye" size={14} /></button>
                     </div>
+                    <ReportLink slug={store.slug} kind="Listing" id={p.id} />
                   </div>
                 </div>
               ))}
@@ -131,6 +139,7 @@ export default function StoreFront({ store, products, reviews, user, slots }) {
                     <Stars value={r.rating} />
                   </div>
                   <p style={{ margin: "8px 0" }}>{r.comment}</p>
+                  <ReportLink slug={store.slug} kind="Review" id={r.id} />
                   {r.reply && (
                     <div style={{ background: "var(--bg-soft)", padding: "10px 12px", borderRadius: 4, fontSize: 14 }}>
                       <strong>{store.name}:</strong> {r.reply}

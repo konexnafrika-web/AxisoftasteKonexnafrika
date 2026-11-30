@@ -17,7 +17,7 @@ export const metadata = {
     template: "%s - Konexn Afrika",
   },
   description:
-    "Konexn Afrika connects and promotes African-owned businesses in the USA. Discover, support and shop from verified African entrepreneurs.",
+    "Konexn Afrika connects and promotes African-owned businesses in the USA. Discover and support African-owned businesses.",
   openGraph: {
     title: "Konexn Afrika Business Marketplace",
     description: "Find and support African Owned Business in USA",

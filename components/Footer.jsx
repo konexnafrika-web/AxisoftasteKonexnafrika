@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Logo from "./Logo";
 import Icon from "./icons";
+import PrivacySettingsButton from "./PrivacySettingsButton";
 
 const SOCIALS = [
   { name: "facebook", href: "https://facebook.com/KonexnAfrika" },
@@ -14,7 +15,7 @@ const SOCIALS = [
 const GROUPS = [
   { title: "Information", links: [ ["Browse All Listings", "/businesses"], ["Submit Listing", "/submit-listing"], ["About Us", "/about-us"], ["Sitemap", "/sitemap"], ["Forums", "/forums"] ] },
   { title: "Help & Support", links: [ ["FAQs", "/faqs"], ["Support", "/contact"], ["Login", "/login"], ["Sign up", "/signup"] ] },
-  { title: "Legal Pages", links: [ ["Terms & Conditions", "/terms-conditions"], ["Privacy Policy", "/privacy-policy"], ["Cookie Policy", "/cookie-policy"] ] },
+  { title: "Legal Pages", links: [ ["Terms & Conditions", "/terms-conditions"], ["Privacy Policy", "/privacy-policy"], ["Cookie Policy", "/cookie-policy"], ["Content Guidelines", "/content-guidelines"] ] },
 ];
 
 export default function Footer() {
@@ -31,6 +32,7 @@ export default function Footer() {
         {GROUPS.map((group) => <nav className="footer-column" key={group.title} aria-label={group.title}>
           <h2>{group.title}</h2>
           <ul>{group.links.map(([label, href]) => <li key={href}><Link href={href}>{label}</Link></li>)}</ul>
+          {group.title === "Legal Pages" && <PrivacySettingsButton />}
         </nav>)}
       </div>
       <div className="footer-bottom"><div className="container-k">© Konexn Afrika Inc.</div></div>

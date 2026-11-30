@@ -12,7 +12,7 @@ Selected images recovered from the existing Konexn Afrika site are stored under 
 
 ## Preview admin tools
 
-Admin membership must be granted to a confirmed account by a trusted database administrator. The admin dashboard provides storefront and review moderation, a site-wide editable announcement, a paginated audit view of selected marketplace activity, an order-request report, and approximate aggregate page views. The audit log is not comprehensive yet. Analytics counts page views, not unique visitors; it excludes sensitive route details and stores no IP addresses, user IDs, queries or session IDs. It respects browser Global Privacy Control and Do Not Track, counts only a short allowlist of public route categories, and retains daily aggregates for up to 30 days when new events arrive. Counts are untrusted and can be inflated by automated traffic. Rate limiting, abuse protection, legal/privacy review, scheduled retention, and end-to-end verification remain necessary before launch.
+Admin membership must be granted to a confirmed account by a trusted database administrator. The admin dashboard provides storefront and review moderation, a site-wide editable announcement, a paginated audit view of selected marketplace activity, an order-request report, and approximate aggregate page views. The audit log is not comprehensive yet. Optional analytics is disabled until the visitor opts in and can be changed via Analytics preferences. It counts page views, not unique visitors; it excludes sensitive route details and stores no IP addresses, user IDs, queries or session IDs in the aggregates. It respects browser Global Privacy Control and Do Not Track, counts only a short allowlist of public route categories, and deletes old daily aggregates when new events arrive (not on a scheduled basis). Counts are untrusted and can be inflated by automated traffic. Rate limiting, abuse protection, legal/privacy review, scheduled retention, and end-to-end verification remain necessary before launch.
 
 ## Marketplace workflow preview
 
@@ -23,3 +23,7 @@ Store owners can upload one public cover (JPEG, PNG or WebP, max 2 MB); the serv
 ## Order requests and audit
 
 The admin order report displays the customer email, item price snapshots and quantities, requested totals in USD, order status and unpaid status. It is not a payment ledger: no online payments are configured and direct arrangements outside the platform are unknown. Selected marketplace events are logged from the time the audit triggers were installed. Historical events are not backfilled, the log is not comprehensive, and sensitive message content and addresses are excluded. Payment capture, refunds, provider settlement, signed webhook verification, reconciliation and payment-event audit remain to be implemented and tested.
+
+## AdSense readiness
+
+Ads are disabled. See `ADSENSE-READINESS.md` for consent, legal, content moderation, verification, ads.txt, testing and launch prerequisites. The analytics preference panel is not an advertising CMP.

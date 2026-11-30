@@ -530,3 +530,22 @@ a:hover { color: var(--yellow); }
 .auth-divider { display: flex; align-items: center; gap: 12px; margin: 22px 0; color: #7a887e; font-size: 13px; line-height: 1.4; }
 .auth-divider::before, .auth-divider::after { content: ""; height: 1px; background: #e5ebe6; flex: 1; }
 @media (prefers-reduced-motion: reduce) { .auth-google-button { transition: none; } }
+
+/* Optional first-party analytics preferences and preview disclosures. */
+.privacy-banner { position: fixed; z-index: 2001; bottom: 18px; left: 50%; transform: translateX(-50%); width: min(850px, calc(100% - 32px)); display: flex; align-items: center; justify-content: space-between; gap: 20px; background: #fff; color: #26382c; border: 1px solid #dce8df; border-radius: 12px; box-shadow: 0 8px 32px rgba(0,0,0,.2); padding: 18px 20px; }
+.privacy-banner strong { font-size: 16px; }
+.privacy-banner p { font-size: 13px; line-height: 1.5; margin: 4px 0 0; }
+.privacy-banner a { text-decoration: underline; }
+.privacy-banner-actions { display: flex; flex-wrap: wrap; gap: 8px; flex-shrink: 0; }
+.privacy-banner-actions button { padding: 10px 13px; border: 1px solid #007d2f; border-radius: 7px; background: #fff; color: #006f2b; font-weight: 700; cursor: pointer; }
+.privacy-banner-actions button:last-child { background: #007d2f; color: #fff; }
+.privacy-banner-actions button:focus-visible, .privacy-settings-link:focus-visible { outline: 3px solid #7dca8e; outline-offset: 2px; }
+.privacy-settings-link { padding: 0; background: none; border: 0; color: var(--green); text-decoration: underline; font: inherit; cursor: pointer; }
+.site-footer .privacy-settings-link { margin-top: 8px; color: #fff; font-size: 15px; text-align: left; }
+.policy-content h2 { font-size: 22px; margin: 28px 0 10px; }
+.policy-content p { margin: 0 0 14px; }
+.policy-notice { padding: 14px; background: #fff7d6; color: #604800; border-radius: 6px; }
+@media(max-width: 700px) { .privacy-banner { flex-direction: column; align-items: stretch; bottom: 10px; padding: 15px; gap: 12px; } .privacy-banner-actions button { flex: 1; } }
+.contact-map-placeholder { min-height: 230px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 16px; padding: 24px; background: #f3f7f3; border: 1px solid #e1ebe3; }
+.contact-map-placeholder p { max-width: 500px; margin: 0; }
+.report-content-link { display: inline-block; margin-top: 8px; font-size: 13px; text-decoration: underline; }
