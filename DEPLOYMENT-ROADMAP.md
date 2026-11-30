@@ -1,6 +1,6 @@
 # Production launch checklist
 
-Current status: **Supabase-backed preview; not ready for real business or customer data.** No demo users or credentials are included.
+Current status: **The Supabase-backed preview is deployed on a public Vercel production URL, but is not operationally ready for a full production launch or real payments.** No demo users or credentials are included. See `PAYMENT-LAUNCH.md` for gateway decisions and release checks.
 
 ## Required foundation
 
