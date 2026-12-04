@@ -1,37 +1,37 @@
 "use client";
 import { useEffect, useState } from "react";
-
-const PHRASE = "Welcome To Konexn Afrika Business Marketplace";
+import { WELCOME_HEADING, nextTypewriterStep, typewriterDelay } from "@/lib/typewriter.mjs";
 
 export default function TypedHeading() {
-  const [text, setText] = useState("");
+  // Server-render the complete heading, so it remains available without JS.
+  const [step, setStep] = useState({ length: WELCOME_HEADING.length, deleting: false });
+  const [motionAllowed, setMotionAllowed] = useState(false);
+  const [paused, setPaused] = useState(false);
+
   useEffect(() => {
-    let i = 0;
-    let dir = 1; // 1 type, -1 erase
-    let timer;
-    const step = () => {
-      if (dir === 1) {
-        i++;
-        setText(PHRASE.slice(0, i));
-        if (i >= PHRASE.length) {
-          dir = 0;
-          timer = setTimeout(() => { dir = -1; step(); }, 2200);
-          return;
-        }
-      } else if (dir === -1) {
-        i--;
-        setText(PHRASE.slice(0, i));
-        if (i <= 0) { dir = 1; }
-      }
-      timer = setTimeout(step, dir === 1 ? 80 : 40);
+    const query = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const sync = () => {
+      setMotionAllowed(!query.matches);
+      setStep({ length: query.matches ? WELCOME_HEADING.length : 0, deleting: false });
     };
-    timer = setTimeout(step, 400);
-    return () => clearTimeout(timer);
+    sync();
+    query.addEventListener('change', sync);
+    return () => query.removeEventListener('change', sync);
   }, []);
-  return (
-    <h1 style={{ fontSize: 46, fontWeight: 800, color: "#fff", textAlign: "center", lineHeight: 1.5, minHeight: "3.2em" }}>
-      {text}
-      <span style={{ opacity: .6 }}>|</span>
+
+  useEffect(() => {
+    if (!motionAllowed || paused) return;
+    const timer = setTimeout(() => setStep(current => nextTypewriterStep(current, WELCOME_HEADING.length)), typewriterDelay(step, WELCOME_HEADING.length));
+    return () => clearTimeout(timer);
+  }, [motionAllowed, paused, step]);
+
+  return <>
+    <h1 className="home-typed-heading">
+      <span className="sr-only">{WELCOME_HEADING}</span>
+      {/* The hidden full phrase reserves the same space throughout the animation. */}
+      <span className="home-typed-placeholder" aria-hidden="true">{WELCOME_HEADING}</span>
+      <span className="home-typed-visible" aria-hidden="true">{WELCOME_HEADING.slice(0, step.length)}{motionAllowed && <span className="home-typed-cursor">|</span>}</span>
     </h1>
-  );
+    {motionAllowed && <button className="home-typed-pause" type="button" onClick={() => setPaused(value => !value)}>{paused ? 'Resume heading animation' : 'Pause heading animation'}</button>}
+  </>;
 }

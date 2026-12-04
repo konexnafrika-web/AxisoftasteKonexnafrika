@@ -1,5 +1,6 @@
 import Link from "next/link";
 import HeroSearch from "@/components/home/HeroSearch";
+import TypedHeading from "@/components/home/TypedHeading";
 import Carousel from "@/components/home/Carousel";
 import Counters from "@/components/home/Counters";
 import StoreCard from "@/components/StoreCard";
@@ -28,7 +29,7 @@ export default async function HomePage() {
       {/* S1 Hero */}
       <section className="home-hero">
         <div className="container-k home-hero-content">
-          <h1>Welcome To Konexn Afrika Business Marketplace</h1>
+          <TypedHeading />
           <p>Search African-owned businesses in the USA</p>
           <HeroSearch />
         </div>
