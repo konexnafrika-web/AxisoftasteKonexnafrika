@@ -315,7 +315,6 @@ a:hover { color: var(--yellow); }
 .original-carousel img { display: block; width: 100%; height: auto; border-radius: 5%; }
 .original-carousel .carousel-dots { gap: 10px; }
 .original-carousel .carousel-dots button { width: 10px; height: 10px; }
-.carousel-pause { display: block; margin: 14px auto 0; padding: 5px 10px; background: transparent; border: 0; color: #646464; text-decoration: underline; cursor: pointer; }
 .about-intro { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 30px; padding-top: 67px; padding-bottom: 75px; }
 .about-intro img { display: block; width: 100%; height: auto; }
 .about-intro p { text-align: justify; margin: 0 0 22px; }

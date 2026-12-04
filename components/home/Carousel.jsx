@@ -28,9 +28,8 @@ export default function Carousel() {
     <section className="original-carousel" aria-label="Konexn Afrika community images" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)} onFocus={() => setPaused(true)} onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setPaused(false); }}>
       <img src={`/images/wordpress/${SLIDES[idx].image}`} alt={SLIDES[idx].alt} />
       <div className="carousel-dots" aria-label="Choose an image">
-        {SLIDES.map((item, i) => <button key={item.image} type="button" className={i === idx ? "active" : ""} aria-label={`Show image ${i + 1} of ${SLIDES.length}`} aria-pressed={i === idx} onClick={() => setIdx(i)} />)}
+        {SLIDES.map((item, i) => <button key={item.image} type="button" className={i === idx ? "active" : ""} aria-label={`Show image ${i + 1} of ${SLIDES.length}`} aria-pressed={i === idx} onClick={() => { setIdx(i); setStopped(true); }} />)}
       </div>
-      <button type="button" className="carousel-pause" onClick={() => setStopped(!stopped)}>{stopped ? "Play slideshow" : "Pause slideshow"}</button>
     </section>
   );
 }
