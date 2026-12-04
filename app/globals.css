@@ -100,6 +100,14 @@ a:hover { color: var(--yellow); }
 .nav-links a:hover, .nav-links a.active { color: var(--green); }
 .header-icons { display: flex; align-items: center; gap: 17px; }
 .header-icons a { color: var(--green); font-size: 20px; position: relative; }
+.header-icons a.btn-green { color: #fff; white-space: nowrap; }
+.header-icons a.btn-green:hover { background: #007800; color: #fff; }
+.header-icons a.btn-green:focus-visible, .mobile-bar .open-shop:focus-visible { outline: 3px solid #164d27; outline-offset: 3px; }
+@media (min-width: 992px) and (max-width: 1199px) {
+  .nav-links a { padding: 0 10px; font-size: 14px; white-space: nowrap; }
+  .header-icons { gap: 12px; }
+  .header-icons a.btn-green { padding: 0 18px; }
+}
 .header-icons .badge { position: absolute; top: -8px; right: -10px; background: #dd0000; color: #fff; font-size: 10px; min-width: 16px; height: 16px; border-radius: 50%; display: flex; align-items: center; justify-content: center; padding: 0 4px; }
 .hamburger { display: none; flex-direction: column; gap: 4px; cursor: pointer; background: none; border: none; padding: 6px; }
 .hamburger span { width: 22px; height: 3px; background: var(--green); border-radius: 2px; display: block; }

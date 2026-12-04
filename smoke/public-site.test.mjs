@@ -57,3 +57,12 @@ test('private visit writer rejects unauthenticated requests', { skip: !process.e
     assert.equal(response.status, 401, 'unauthorized writer must be rejected');
   }
 });
+
+test('open shop requires login and preserves the storefront destination', async () => {
+  const response = await request('/submit-listing');
+  assert.ok([302, 303, 307, 308].includes(response.status));
+  const destination = new URL(response.headers.get('location'), base);
+  assert.equal(destination.origin, base.origin);
+  assert.equal(destination.pathname, '/login');
+  assert.equal(destination.searchParams.get('next'), '/submit-listing');
+});

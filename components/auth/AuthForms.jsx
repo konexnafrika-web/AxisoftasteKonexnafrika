@@ -3,7 +3,7 @@ import { useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { createBrowserClient } from "@supabase/ssr";
-import { safeNext } from "@/lib/auth-navigation.mjs";
+import { authPath, safeNext } from "@/lib/auth-navigation.mjs";
 
 async function googleSignIn(setErr, next) {
   const sb=createBrowserClient(process.env.NEXT_PUBLIC_SUPABASE_URL,process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY);
@@ -72,7 +72,7 @@ export function LoginForm() {
       </div>
       <button className="btn-green block" type="submit" disabled={loading}>{loading ? "Logging in..." : "Login"}</button>
       <p style={{ textAlign: "center", marginTop: 16 }}>
-        Don't have an account? <Link href="/signup">Register</Link>
+        Don't have an account? <Link href={authPath("/signup", next)}>Register</Link>
       </p>
     </form>
   );
@@ -80,6 +80,8 @@ export function LoginForm() {
 
 export function SignupForm() {
   const router = useRouter();
+  const params = useSearchParams();
+  const next = safeNext(params.get("next"));
   const [f, setF] = useState({ firstName: "", lastName: "", username: "", email: "", password: "", phone: "" });
   const [err, setErr] = useState("");
   const [loading, setLoading] = useState(false);
@@ -90,11 +92,11 @@ export function SignupForm() {
     e.preventDefault();
     setErr(""); setLoading(true);
     const res = await fetch("/api/auth/signup", {
-      method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(f),
+      method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...f, next }),
     });
     const data = await res.json().catch(() => ({}));
     setLoading(false);
-    if (res.ok) { if(data.needsConfirmation) setConfirmation(true); else {router.push("/submit-listing?new=1"); router.refresh();} }
+    if (res.ok) { if(data.needsConfirmation) setConfirmation(true); else {router.push(next === "/auth/landing" ? "/submit-listing?new=1" : next); router.refresh();} }
     else setErr(data.error || "Sign up failed.");
   };
 
@@ -104,7 +106,7 @@ export function SignupForm() {
       <p className="muted" style={{ textAlign: "center", marginBottom: 20 }}>Join Konexn Afrika to discover and list African-owned businesses</p>
       {confirmation && <p className="field-success">Check your email for a confirmation link before signing in. If no email arrives, contact support.</p>}
       {err && <div className="field-error" style={{ marginBottom: 12 }}>{err}</div>}
-      <GoogleSignIn onClick={() => googleSignIn(setErr)} />
+      <GoogleSignIn onClick={() => googleSignIn(setErr, next)} />
       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
         <div className="field"><label>First Name*</label><input className="input" placeholder="E.g. John" value={f.firstName} onChange={set("firstName")} required /></div>
         <div className="field"><label>Last Name*</label><input className="input" placeholder="E.g. Doe" value={f.lastName} onChange={set("lastName")} required /></div>
@@ -115,7 +117,7 @@ export function SignupForm() {
       <div className="field"><label>Phone*</label><input className="input" placeholder="E.g. +1 300 400 5000" value={f.phone} onChange={set("phone")} /></div>
       <button className="btn-green block" type="submit" disabled={loading}>{loading ? "Creating..." : "Sign Up"}</button>
       <p style={{ textAlign: "center", marginTop: 16 }}>
-        Already have an account? <Link href="/login">Login</Link>
+        Already have an account? <Link href={authPath("/login", next)}>Login</Link>
       </p>
     </form>
   );
