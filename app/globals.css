@@ -476,8 +476,9 @@ a:hover { color: var(--yellow); }
 .home-typed-placeholder, .home-typed-visible { grid-area: 1 / 1; }
 .home-typed-placeholder { visibility: hidden; }
 .home-typed-cursor { display: inline-block; margin-left: 2px; font-weight: 400; }
-.home-typed-pause { margin: -10px 0 14px; padding: 4px 8px; border: 0; background: transparent; color: #fff; font: inherit; font-size: 12px; line-height: 1.4; text-decoration: underline; cursor: pointer; }
-.home-typed-pause:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+/* Keep the pause control out of the design, but available to keyboard users. */
+.home-typed-pause:not(:focus-visible) { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+.home-typed-pause:focus-visible { margin: -10px 0 14px; padding: 4px 8px; border: 0; background: #181b31; color: #fff; font: inherit; font-size: 12px; line-height: 1.4; text-decoration: underline; cursor: pointer; outline: 2px solid #fff; outline-offset: 2px; }
 @media (min-width: 992px) {
   .home-hero .home-typed-heading { white-space: nowrap; font-size: clamp(26px, 3.1vw, 44px); }
 }
