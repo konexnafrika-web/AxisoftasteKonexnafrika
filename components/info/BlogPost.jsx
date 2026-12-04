@@ -1,0 +1,16 @@
+import Link from 'next/link';
+
+const steps = [
+  ['Decide on Your Business Structure', 'The structure determines taxes, liability, and registration requirements. Common types:', ['Sole Proprietorship – Simple, owned by one person, no liability protection.', 'Partnership (General/Limited/LLP) – Shared ownership, liability depends on type.', 'Limited Liability Company (LLC) – Flexible, liability protection, popular for small/medium businesses.', 'Corporation (C-Corp or S-Corp) – Separate legal entity, best for large businesses or raising capital.']],
+  ['Choose a Business Name', '', ['Must be unique in your state.', 'Search your state’s Secretary of State database.', 'Check trademark availability at the USPTO site.', 'Secure a matching domain name if you want an online presence.']],
+  ['Register with the State', '', ['File your formation documents with your state’s Secretary of State office.', 'Pay the filing fee (ranges from $50 to $500 depending on state and structure).', 'Some states require publishing a notice of intent (e.g., New York LLCs).']],
+  ['Get an Employer Identification Number (EIN)', '', ['Obtain from the IRS (free on IRS.gov).', 'Required for taxes, opening a business bank account, hiring employees.']],
+  ['Register for State & Local Taxes', 'Depending on your state, you may need:', ['Sales tax permit (if selling goods/services).', 'Employment tax registration (if hiring staff).', 'Franchise or business privilege tax (in some states).']],
+  ['Apply for Licenses & Permits', '', ['Industry-specific (e.g., food, childcare, healthcare, construction).', 'City or county may require a general business license.', 'Check state’s business portal or local government website.']],
+  ['Open a Business Bank Account', '', ['Keeps personal and business finances separate (important for liability protection).', 'Most banks require your EIN and formation documents.']],
+  ['Stay Compliant', '', ['File annual reports (required in most states).', 'Renew licenses and permits.', 'Pay state and federal taxes.']],
+];
+const dummy = 'Dimply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry’s standard dumy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries.imply dummy text of the printing and typesetting industry Lorem Ipsum has been the industry’s standard dummy text.';
+export default function BlogPost({ post }) {
+  return <div className="soft-area"><div className="container-k"><article className="card-white dashboard-card" style={{ maxWidth: 850, margin: 'auto' }}><p className="meta">{post.date} {post.author && `· ${post.author}`} · {post.category}</p>{post.category === 'Business' ? steps.map(([title, intro, items], i) => <section key={title} style={{margin:'22px 0'}}><h3>{i+1}. {title}</h3>{intro && <p>{intro}</p>}<ul>{items.map(item=><li key={item}>{item}</li>)}</ul>{i===0 && <p><strong>Many small businesses choose LLC for liability protection and tax flexibility.</strong></p>}</section>) : [0,1,2].map(i=><p key={i} style={{margin:'20px 0'}}>{dummy} {dummy}</p>)}<Link href="/blog">← Back to Blog</Link></article></div></div>;
+}
